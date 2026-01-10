@@ -30,6 +30,7 @@ public class AuthenticationController {
     @Autowired
     private TokenService tokenService;
 
+
     @PostMapping("/login")
     public ResponseEntity login(@RequestBody AutheticationDto data){
         var usernamePassword = new UsernamePasswordAuthenticationToken(data.username(), data.password());
@@ -46,7 +47,7 @@ public class AuthenticationController {
     @PostMapping("/register")
     public ResponseEntity register(@RequestBody RegisterDto data){
         if (userRepository.findByusername(data.username()) != null){
-            ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().build();
         }
         String encryptPassword = new BCryptPasswordEncoder().encode(data.password());
         User user = new User(data.username(), encryptPassword, data.email(), data.role());
